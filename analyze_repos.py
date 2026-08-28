@@ -111,12 +111,15 @@ def summarize_with_ai(report: RepositoryReport, endpoint: str, model: str, api_k
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Analyze GitHub repositories with optional AI summaries.")
     parser.add_argument("--query", default="stars:>0", help="GitHub repository search query (default: stars:>0)")
+    parser.add_argument("--all", action="store_true", help="Explain why a complete GitHub-wide scan is unavailable")
     parser.add_argument("--limit", type=int, default=25, help="Maximum repositories to analyze (default: 25)")
     parser.add_argument("--output", type=Path, default=Path("repository-reports.json"), help="JSON output path")
     parser.add_argument("--ai", action="store_true", help="Generate summaries using an OpenAI-compatible API")
     parser.add_argument("--ai-endpoint", default=os.getenv("AI_ENDPOINT", "https://api.openai.com/v1/chat/completions"))
     parser.add_argument("--ai-model", default=os.getenv("AI_MODEL", "gpt-4o-mini"))
     args = parser.parse_args()
+    if args.all:
+        parser.error("GitHub does not expose a complete public repository listing; use --query and --limit for a bounded scan")
     if args.limit < 1 or args.limit > 1000:
         parser.error("--limit must be between 1 and 1000")
     if args.ai and not os.getenv("OPENAI_API_KEY"):
