@@ -1,0 +1,31 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Launch analyzer with Groq",
+            "runtimeExecutable": "python3",
+            "runtimeArgs": [
+                "${workspaceFolder}/analyze_repos.py"
+            ],
+            "console": "integratedTerminal",
+            "env": {
+                "GROQ_API_KEY": "${env:GROQ_API_KEY}",
+                "OPENAI_API_KEY": "${env:GROQ_API_KEY}",
+                "AI_ENDPOINT": "https://api.groq.com/openai/v1/chat/completions",
+                "AI_MODEL": "llama-3.1-8b-instant"
+            }
+        }
+    ]
+}
